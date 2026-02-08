@@ -1,0 +1,266 @@
+/* --- Global Styles --- */
+:root {
+  --primary: #2563eb;       /* Royal Blue */
+  --primary-hover: #1d4ed8; /* Darker Blue */
+  --secondary: #1e293b;     /* Dark Slate */
+  --danger: #ef4444;        /* Red */
+  --danger-hover: #dc2626;  /* Darker Red */
+  --success: #16a34a;       /* Green */
+  --bg-color: #f8fafc;      /* Light Grey Background */
+  --card-bg: #ffffff;       /* White Card */
+  --text-main: #334155;     /* Dark Grey Text */
+  --border: #e2e8f0;        /* Light Grey Border */
+}
+
+body {
+  font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+h1, h2, h3, h4 {
+  color: var(--secondary);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* --- Navigation Bar --- */
+nav {
+  background-color: var(--secondary);
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+nav div:first-child {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: white;
+  letter-spacing: 0.5px;
+}
+
+nav a {
+  color: #cbd5e1;
+  text-decoration: none;
+  margin-left: 20px;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+nav a:hover {
+  color: white;
+}
+
+nav button {
+  margin-left: 20px;
+  background-color: var(--danger);
+  border: none;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.2s;
+}
+
+nav button:hover {
+  background-color: var(--danger-hover);
+}
+
+/* --- Forms (Login, Signup, Add Product) --- */
+form {
+  background: var(--card-bg);
+  padding: 2.5rem;
+  border-radius: 12px;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  max-width: 400px;
+  margin: 50px auto;
+  border: 1px solid var(--border);
+}
+
+form h2 {
+  margin-top: 0;
+  margin-bottom: 10px;
+  text-align: center;
+  font-size: 1.8rem;
+}
+
+input, select, textarea {
+  padding: 12px 15px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: border-color 0.2s;
+  background-color: #f8fafc;
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: var(--primary);
+  background-color: white;
+}
+
+/* --- Buttons --- */
+button {
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+button[type="submit"], 
+.btn-primary {
+  background-color: var(--primary);
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+button[type="submit"]:hover, 
+.btn-primary:hover {
+  background-color: var(--primary-hover);
+}
+
+/* --- Product Catalog Grid --- */
+/* The inline style grid in Catalog.js will use these if applied, 
+   but here is a cleaner class-based approach if you update Catalog.js to use className="product-grid" */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 25px;
+  margin-top: 20px;
+}
+
+/* --- Product Cards --- */
+.card {
+  background: var(--card-bg);
+  border-radius: 12px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  padding: 20px;
+  transition: transform 0.2s, box-shadow 0.2s;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.card img {
+  width: 100%;
+  height: 220px;
+  object-fit: contain; /* Keeps whole image visible */
+  border-radius: 8px;
+  margin-bottom: 15px;
+  background-color: white;
+}
+
+.card h4 {
+  margin: 0 0 10px 0;
+  font-size: 1.1rem;
+  line-height: 1.4;
+}
+
+.card p {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin: 0 0 15px 0;
+}
+
+.card button {
+  margin-top: auto; /* Pushes button to bottom */
+  background-color: var(--primary);
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.card button:hover {
+  background-color: var(--primary-hover);
+}
+
+/* --- Lists (Dashboard & Cart) --- */
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  background: var(--card-bg);
+  padding: 15px 20px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  border-bottom: 1px solid var(--border);
+  background: white;
+}
+
+.cart-item span:first-child {
+  font-weight: 500;
+}
+
+.cart-item button {
+  background: transparent;
+  color: var(--danger);
+  border: 1px solid var(--danger);
+  padding: 5px 10px;
+  border-radius: 4px;
+  margin-left: 15px;
+}
+
+.cart-item button:hover {
+  background: var(--danger);
+  color: white;
+}
+
+/* Checkout Button */
+.checkout-btn {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  margin: 30px 0 0 auto;
+  background-color: var(--success);
+  color: white;
+  padding: 15px;
+  font-size: 1.1rem;
+  border-radius: 8px;
+  border: none;
+}
+
+.checkout-btn:hover {
+  background-color: #15803d;
+}
